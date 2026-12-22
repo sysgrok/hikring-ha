@@ -1,0 +1,53 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "description": "The door station locks a user out after a few failed logins, so check the password before you submit it.",
+        "data": {
+          "host": "Host",
+          "username": "Username",
+          "password": "Password"
+        },
+        "data_description": {
+          "host": "The IP address or host name of the door station.",
+          "username": "A user of the door station, usually admin."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Log in to the door station again",
+        "description": "The login to the door station at {host} failed. The integration does not try again by itself, since the door station locks the user out after a few failed logins. Enter the current password.",
+        "data": {
+          "password": "Password"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Cannot connect to the door station.",
+      "invalid_auth": "The login failed. Check the username and the password; the door station locks the user out after a few failed logins."
+    },
+    "abort": {
+      "already_configured": "This door station is already set up.",
+      "reauth_successful": "Logged in again.",
+      "unique_id_mismatch": "This is a different door station."
+    }
+  },
+  "entity": {
+    "event": {
+      "ring": {
+        "name": "Ring",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "ring": "Ring"
+            }
+          }
+        }
+      }
+    },
+    "binary_sensor": {
+      "ringing": {
+        "name": "Ringing"
+      }
+    }
+  }
+}

@@ -1,0 +1,20 @@
+[package]
+name = "hikring-python"
+version = "0.1.0"
+authors = ["Ivan Markov <ivan.markov@gmail.com>"]
+edition = "2021"
+rust-version = "1.88"
+description = "Python bindings of the hikring client, for the Home Assistant integration"
+repository = "https://github.com/sysgrok/hikring-ha"
+license = "MIT OR Apache-2.0"
+publish = false
+
+[lib]
+name = "hikring_py"
+crate-type = ["cdylib"]
+
+[dependencies]
+hikring = { git = "https://github.com/sysgrok/hikring", features = ["std"] }
+# The bundled time zone database is only a fallback for systems without one
+jiff = { version = "1", features = ["tzdb-bundle-always"] }
+pyo3 = { version = "0.30", features = ["abi3-py310"] }

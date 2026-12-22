@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  bindings:
+    name: Python bindings
+    runs-on: ubuntu-latest
+    steps:
+      - name: Setup | Checkout
+        uses: actions/checkout@v5
+      - name: Setup | Rust
+        uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: stable
+          components: rustfmt, clippy
+      - name: Build | Fmt Check
+        run: cargo fmt --manifest-path python/Cargo.toml -- --check
+      - name: Build | Clippy
+        run: cargo clippy --manifest-path python/Cargo.toml --no-deps -- -Dwarnings
+
+  integration:
+    name: Integration
+    runs-on: ubuntu-latest
+    steps:
+      - name: Setup | Checkout
+        uses: actions/checkout@v5
+      - name: Lint | ruff
+        run: pipx run ruff check
+      - name: Lint | ruff format
+        run: pipx run ruff format --check

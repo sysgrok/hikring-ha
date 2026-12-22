@@ -1,0 +1,15 @@
+[tool.ruff]
+line-length = 120
+target-version = "py314"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "RUF"]
+# Home Assistant's `_attr_*` class attributes
+ignore = ["RUF012"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["homeassistant"]
+# The Python package, not this integration
+known-third-party = ["hikring"]
+force-sort-within-sections = true
+combine-as-imports = true
